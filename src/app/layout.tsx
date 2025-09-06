@@ -3,8 +3,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import Footer from "@/components/layout/footer";
-import Header from "@/components/layout/header";
+import { Footer } from "@/components/site-footer";
+import { Header } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 
 const geistSans = Geist({

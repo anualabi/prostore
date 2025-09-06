@@ -1,0 +1,25 @@
+import { ShoppingCart, UserIcon } from "lucide-react";
+import Link from "next/link";
+
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { Button } from "@/components/ui/button";
+
+export default function DesktopNavigation() {
+  return (
+    <div className="space-x-4 hidden md:flex">
+      <ThemeToggle />
+      <Button asChild variant="ghost">
+        <Link href="/cart">
+          <ShoppingCart className="h-4 w-4" />
+          Cart
+        </Link>
+      </Button>
+      <Button asChild>
+        <Link href="/signin">
+          <UserIcon className="h-4 w-4" />
+          SignIn
+        </Link>
+      </Button>
+    </div>
+  );
+}
