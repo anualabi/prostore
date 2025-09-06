@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 export default function DesktopNavigation() {
   return (
-    <div className="space-x-4 hidden md:flex">
+    <nav className="space-x-4 hidden md:flex">
       <ThemeToggle />
       <Button asChild variant="ghost">
         <Link href="/cart">
@@ -20,6 +20,6 @@ export default function DesktopNavigation() {
           SignIn
         </Link>
       </Button>
-    </div>
+    </nav>
   );
 }

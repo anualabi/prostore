@@ -16,7 +16,7 @@ import {
 
 export default function MobileNavigation() {
   return (
-    <div className="flex md:hidden">
+    <nav className="flex md:hidden">
       <Sheet>
         <SheetTrigger asChild>
           <Button variant="ghost">
@@ -24,16 +24,16 @@ export default function MobileNavigation() {
           </Button>
         </SheetTrigger>
         <SheetContent className="px-8">
-          <SheetHeader>
-            <SheetTitle></SheetTitle>
+          <SheetHeader className="px-0 pt-12">
+            <SheetTitle>Menu</SheetTitle>
           </SheetHeader>
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">Theme</span>
             <ThemeToggle />
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between px-0">
             <Button asChild variant="ghost">
-              <Link href="/cart">
+              <Link href="/cart" className="px-0">
                 <ShoppingCart className="h-4 w-4" />
                 Cart
               </Link>
@@ -48,6 +48,6 @@ export default function MobileNavigation() {
           <SheetFooter></SheetFooter>
         </SheetContent>
       </Sheet>
-    </div>
+    </nav>
   );
 }
