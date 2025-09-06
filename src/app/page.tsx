@@ -1,7 +1,9 @@
+import { ProductList } from "@/features/product";
+
 export default function Home() {
   return (
-    <div className="container mx-auto flex justify-center items-center">
-      <h1 className="font-bold text-2xl">Welcome to ProStore</h1>
+    <div className="container mx-auto">
+      <ProductList />
     </div>
   );
 }
