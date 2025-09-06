@@ -3,7 +3,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t">
-      <div className="flex justify-center p-5">
+      <div className="flex justify-center p-5 capitalize">
         {currentYear}. All rights reserved.
       </div>
     </footer>
