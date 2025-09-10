@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
+import ProductPrice from "./product-price";
+
 type ProductCardProps = Readonly<{
   product: {
     name: string;
@@ -32,11 +34,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </Link>
         <div className="flex justify-between items-center">
           <p>{rating} stars</p>
-          {stock > 0 ? (
-            <p>${price.toFixed(2)}</p>
-          ) : (
-            <p className="text-red-500">Out of stock</p>
-          )}
+          <ProductPrice price={price} stock={stock} />
         </div>
       </CardContent>
     </Card>
