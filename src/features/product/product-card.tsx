@@ -16,7 +16,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Card>
       <CardHeader>
-        <Link href={`/products/${slug}`}>
+        <Link href={`/product/${slug}`}>
           <Image src={images[0]} alt={name} width={300} height={300} />
         </Link>
       </CardHeader>
@@ -27,7 +27,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </Link>
         <div className="flex justify-between items-center">
           <p>{parseFloat(`${rating}`)} stars</p>
-          <ProductPrice price={parseFloat(`${price}`)} stock={stock} />
+          <ProductPrice price={price} stock={stock} />
         </div>
       </CardContent>
     </Card>
