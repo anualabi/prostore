@@ -1,3 +1,4 @@
+import { Product } from "@prisma/client";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -6,15 +7,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import ProductPrice from "./product-price";
 
 type ProductCardProps = Readonly<{
-  product: {
-    name: string;
-    slug: string;
-    images: string[];
-    price: number;
-    brand: string;
-    rating: number;
-    stock: number;
-  };
+  product: Product;
 }>;
 
 export default function ProductCard({ product }: ProductCardProps) {
@@ -33,8 +26,8 @@ export default function ProductCard({ product }: ProductCardProps) {
           <span className="text-sm">{name}</span>
         </Link>
         <div className="flex justify-between items-center">
-          <p>{rating} stars</p>
-          <ProductPrice price={price} stock={stock} />
+          <p>{parseFloat(`${rating}`)} stars</p>
+          <ProductPrice price={parseFloat(`${price}`)} stock={stock} />
         </div>
       </CardContent>
     </Card>
