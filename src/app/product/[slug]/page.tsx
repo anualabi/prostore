@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import ProductImages from "@/features/product/product-images";
 import ProductPrice from "@/features/product/product-price";
 import { prisma } from "@/lib/prisma";
 
@@ -25,7 +26,9 @@ export default async function ProductDetailPage({
     <section className="container mx-auto my-6">
       <div className="grid grid-cols-1 md:grid-cols-5">
         {/* Images Column */}
-        <div className="col-span-2">{/* Images Component */}</div>
+        <div className="col-span-2">
+          <ProductImages images={product.images} />
+        </div>
         {/* Details Column */}
         <div className="col-span-2 p-5">
           <div className="flex flex-col gap-6">
