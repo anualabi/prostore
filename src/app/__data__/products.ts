@@ -1,4 +1,4 @@
-export const sampleData = {
+export const productData = {
   products: [
     {
       name: "Polo Sporting Stretch Shirt",
