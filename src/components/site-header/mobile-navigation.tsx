@@ -13,6 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { signInPath } from "@/paths";
 
 export default function MobileNavigation() {
   return (
@@ -40,9 +41,9 @@ export default function MobileNavigation() {
             </Button>
           </div>
           <Button asChild>
-            <Link href="/signin">
+            <Link href={signInPath()}>
               <UserIcon className="h-4 w-4" />
-              SignIn
+              Sign In
             </Link>
           </Button>
           <SheetFooter></SheetFooter>

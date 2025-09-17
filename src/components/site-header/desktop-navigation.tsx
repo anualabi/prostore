@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { signInPath } from "@/paths";
 
 export default function DesktopNavigation() {
   return (
@@ -15,9 +16,9 @@ export default function DesktopNavigation() {
         </Link>
       </Button>
       <Button asChild>
-        <Link href="/signin">
+        <Link href={signInPath()}>
           <UserIcon className="h-4 w-4" />
-          SignIn
+          Sign In
         </Link>
       </Button>
     </nav>
