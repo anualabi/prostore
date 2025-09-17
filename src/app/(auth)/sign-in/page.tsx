@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { SignInForm } from "@/features/auth/components/signin-form";
 
 export const metadata: Metadata = {
   title: "Sign In",
@@ -33,7 +34,9 @@ export default function SignInPage() {
             Sign in to your account
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">{/* FORM HERE */}</CardContent>
+        <CardContent className="space-y-4">
+          <SignInForm />
+        </CardContent>
       </Card>
     </div>
   );
