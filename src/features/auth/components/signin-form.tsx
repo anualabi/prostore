@@ -1,14 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export function SignInForm() {
+import { signInAction } from "../actions/sign-in";
+
+const SignInButton = () => {
+  const { pending } = useFormStatus();
+
   return (
-    <form>
+    <Button disabled={pending} className="w-full" variant="default">
+      {pending ? "Signing In..." : "Sign In"}
+    </Button>
+  );
+};
+
+export function SignInForm() {
+  const [data, action] = useActionState(signInAction, {
+    success: false,
+    message: "",
+  });
+  return (
+    <form action={action}>
       <div className="space-y-6">
         <div>
           <Label htmlFor="email">Email</Label>
@@ -33,10 +51,13 @@ export function SignInForm() {
           />
         </div>
         <div>
-          <Button className="w-full" variant="default">
-            Sign In
-          </Button>
+          <SignInButton />
         </div>
+
+        {data && !data.success && (
+          <div className="text-center text-destructive">{data.message}</div>
+        )}
+
         <div className="text-sm text-center text-muted-foreground">
           Don&apos;t have an account?{" "}
           <Link href="/sign-up" target="_self" className="link">
