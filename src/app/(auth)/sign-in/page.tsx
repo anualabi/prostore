@@ -17,11 +17,19 @@ export const metadata: Metadata = {
   title: "Sign In",
 };
 
-export default async function SignInPage() {
+type SignInPageProps = {
+  searchParams: Promise<{
+    callbackUrl: string;
+  }>;
+};
+
+export default async function SignInPage({ searchParams }: SignInPageProps) {
+  const { callbackUrl } = await searchParams;
+
   const session = await auth();
 
   if (session) {
-    redirect("/");
+    return redirect(callbackUrl || "/");
   }
 
   return (
